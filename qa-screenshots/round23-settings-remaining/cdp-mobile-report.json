@@ -1,0 +1,114 @@
+{
+  "m598": [
+    {
+      "tab": "users",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "org",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "security",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "rates",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "fields",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "templates",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "notify",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "audit",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "backup",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    }
+  ],
+  "t960": [
+    {
+      "tab": "users",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "org",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "security",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "rates",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "fields",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "templates",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "notify",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "audit",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    },
+    {
+      "tab": "backup",
+      "win": 960,
+      "docSW": 950,
+      "bad": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "reportsScoped": {
+    "projectSelect": "PRJ-01",
+    "expectedTaskCount": 30,
+    "kpi0": "筛选范围内任务30项覆盖 1 个项目",
+    "kpiCount": 4,
+    "progressRows": 1,
+    "progressText": "项目总体进度项目台账PRJ-01 客户门户 2.062%",
+    "containsOtherProject": false,
+    "shotBytes": 272382
+  },
+  "reportsStandalone": {
+    "projectSelect": "all",
+    "kpi0": "筛选范围内任务102项覆盖 10 个项目",
+    "progressRows": 10
+  },
+  "mobileApprovals": {
+    "rowCount": 3,
+    "empties": [
+      {
+        "display": "none",
+        "w": 0,
+        "h": 0
+      },
+      {
+        "display": "none",
+        "w": 0,
+        "h": 0
+      }
+    ],
+    "amounts": [
+      {
+        "text": "42.5 h",
+        "right": 567,
+        "w": 52
+      }
+    ],
+    "docOverflow": 0,
+    "shotBytes": 95682
+  },
+  "mobileOverview": {
+    "docOverflow": 0,
+    "badCount": 0,
+    "bad": [],
+    "stats": [
+      {
+        "text": "8 个在途 · 244/760h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "7 个在途 · 126/456h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "5 个在途 · 324/380h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "5 个在途 · 283/686h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "4 个在途 · 268/512h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "4 个在途 · 218/420h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "3 个在途 · 176/412h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "2 个在途 · 275/488h",
+        "right": 564,
+        "w": 107
+      },
+      {
+        "text": "1 个在途 · 148/320h",
+        "right": 564,
+        "w": 107
+      }
+    ],
+    "shotBytes": 181013
+  },
+  "mobileTimesheet": {
+    "before": {
+      "cols": 6,
+      "scrollWidth": 626,
+      "clientWidth": 564,
+      "scrollable": true,
+      "lastHeader": "审批状态",
+      "lastRight0": 643,
+      "wrapRight": 581
+    },
+    "after": {
+      "scrollLeft": 62,
+      "lastRight": 581,
+      "lastVisibleAfterScroll": true
+    }
+  },
+  "consoleErrors": [],
+  "consoleErrorCount": 0
+}

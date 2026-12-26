@@ -1,0 +1,650 @@
+{
+  "startedAt": "2026-12-26T17:08:08.340Z",
+  "phases": [
+    "tab:overview",
+    "tab:wbs",
+    "tab:kanban",
+    "tab:calendar",
+    "tab:gantt",
+    "tab:timesheet",
+    "tab:cost",
+    "tab:approvals",
+    "tab:reports",
+    "tab:settings"
+  ],
+  "tabs": {
+    "overview": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=overview",
+        "active": "overview",
+        "visiblePanes": [
+          "overview"
+        ],
+        "paneLen": 15182,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-01-overview.jpg",
+      "shotBytes": 240528
+    },
+    "wbs": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=wbs",
+        "active": "wbs",
+        "visiblePanes": [
+          "board"
+        ],
+        "paneLen": 67181,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": true,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-02-wbs.jpg",
+      "shotBytes": 168769
+    },
+    "kanban": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=kanban",
+        "active": "kanban",
+        "visiblePanes": [
+          "board"
+        ],
+        "paneLen": 34273,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": true,
+        "kanbanCols": 6,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-03-kanban.jpg",
+      "shotBytes": 288067
+    },
+    "calendar": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=calendar",
+        "active": "calendar",
+        "visiblePanes": [
+          "calendar"
+        ],
+        "paneLen": 42816,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": true,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-04-calendar.jpg",
+      "shotBytes": 350438
+    },
+    "gantt": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=gantt",
+        "active": "gantt",
+        "visiblePanes": [
+          "gantt"
+        ],
+        "paneLen": 87631,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": true,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-05-gantt.jpg",
+      "shotBytes": 267242
+    },
+    "timesheet": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=timesheet",
+        "active": "timesheet",
+        "visiblePanes": [
+          "timesheet"
+        ],
+        "paneLen": 5692,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-06-timesheet.jpg",
+      "shotBytes": 163156
+    },
+    "cost": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=cost",
+        "active": "cost",
+        "visiblePanes": [
+          "cost"
+        ],
+        "paneLen": 19124,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": true,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-07-cost.jpg",
+      "shotBytes": 268717
+    },
+    "approvals": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=approvals",
+        "active": "approvals",
+        "visiblePanes": [
+          "approvals"
+        ],
+        "paneLen": 5122,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 3,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-08-approvals.jpg",
+      "shotBytes": 150704
+    },
+    "reports": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=reports",
+        "active": "reports",
+        "visiblePanes": [
+          "reports"
+        ],
+        "paneLen": 25834,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 3,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": true,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-09-reports.jpg",
+      "shotBytes": 394743
+    },
+    "settings": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=settings",
+        "active": "settings",
+        "visiblePanes": [
+          "settings"
+        ],
+        "paneLen": 7471,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 3,
+        "members": 9,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": true,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shot": "r24-10-settings.jpg",
+      "shotBytes": 188731
+    }
+  },
+  "interactions": {
+    "taskDrawer": {
+      "taskCount": 7,
+      "result": {
+        "overlay": true,
+        "visible": false,
+        "title": ""
+      },
+      "shotBytes": 104887,
+      "closed": false
+    },
+    "approvalDrawer": {
+      "apCount": 3,
+      "result": {
+        "overlay": true,
+        "visible": false,
+        "text": ""
+      },
+      "shotBytes": 114709,
+      "closed": false
+    },
+    "apChips": [
+      {
+        "f": "all",
+        "active": true,
+        "text": "全部3"
+      },
+      {
+        "f": "pending",
+        "active": false,
+        "text": "待处理3"
+      },
+      {
+        "f": "handled",
+        "active": false,
+        "text": "已处理0"
+      }
+    ],
+    "apPendingFilterRows": 3,
+    "editButtonVisible": true,
+    "editModal": {
+      "result": {
+        "overlay": true,
+        "visible": true,
+        "title": "审批详情"
+      },
+      "shotBytes": 80609,
+      "closed": false
+    },
+    "switchProject": {
+      "hash": "#/project?project=PRJ-02&tab=overview",
+      "breadcrumb": "PRJ-02",
+      "title": "飞书集成适配层"
+    },
+    "deepLinkKanban": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=kanban",
+        "active": "kanban",
+        "visiblePanes": [
+          "board"
+        ],
+        "paneLen": 34273,
+        "kpi": 0,
+        "ms": 0,
+        "taskRows": 0,
+        "loadRows": 0,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": true,
+        "kanbanCols": 6,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 1920,
+        "docSW": 1920,
+        "bodySW": 1920,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 288061
+    }
+  },
+  "widths": {
+    "598-overview": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=overview",
+        "active": "overview",
+        "visiblePanes": [
+          "overview"
+        ],
+        "paneLen": 15182,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 598,
+        "docSW": 598,
+        "bodySW": 598,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 172058
+    },
+    "598-timesheet": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=timesheet",
+        "active": "timesheet",
+        "visiblePanes": [
+          "timesheet"
+        ],
+        "paneLen": 5692,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 598,
+        "docSW": 598,
+        "bodySW": 598,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 104362
+    },
+    "598-approvals": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=approvals",
+        "active": "approvals",
+        "visiblePanes": [
+          "approvals"
+        ],
+        "paneLen": 5122,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 3,
+        "members": 0,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 598,
+        "docSW": 598,
+        "bodySW": 598,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 91598
+    },
+    "598-settings": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=settings",
+        "active": "settings",
+        "visiblePanes": [
+          "settings"
+        ],
+        "paneLen": 7471,
+        "kpi": 10,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 3,
+        "members": 9,
+        "wbsNew": false,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": true,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 598,
+        "docSW": 598,
+        "bodySW": 598,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 150770
+    },
+    "598-tabs-scroll": {
+      "scrollWidth": 783,
+      "clientWidth": 564,
+      "scrollable": true
+    },
+    "960-overview": {
+      "overflow": {
+        "vw": 960,
+        "docSW": 960,
+        "bodySW": 960,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 211739
+    },
+    "960-wbs": {
+      "state": {
+        "hash": "#/project?project=PRJ-01&tab=wbs",
+        "active": "wbs",
+        "visiblePanes": [
+          "board"
+        ],
+        "paneLen": 67181,
+        "kpi": 6,
+        "ms": 2,
+        "taskRows": 7,
+        "loadRows": 9,
+        "apRows": 0,
+        "members": 0,
+        "wbsNew": true,
+        "kanbanCols": 0,
+        "calProject": false,
+        "ganttHelp": false,
+        "costProject": false,
+        "rpProject": false,
+        "defGrid": false,
+        "fileSize": 0
+      },
+      "overflow": {
+        "vw": 960,
+        "docSW": 960,
+        "bodySW": 960,
+        "docOverflow": false,
+        "badCount": 0,
+        "bad": []
+      },
+      "shotBytes": 110762
+    }
+  },
+  "permission": {
+    "result": {
+      "hash": "#/project?project=PRJ-02&tab=overview",
+      "wrap": true,
+      "breadcrumb": "PRJ-02",
+      "title": "飞书集成适配层",
+      "toast": "",
+      "navActive": true
+    },
+    "overflow": {
+      "vw": 1920,
+      "docSW": 1920,
+      "bodySW": 1920,
+      "docOverflow": false,
+      "badCount": 0,
+      "bad": []
+    },
+    "shotBytes": 204191
+  },
+  "consoleErrors": [],
+  "finishedAt": "2026-12-26T17:08:49.278Z",
+  "consoleErrorCount": 0
+}

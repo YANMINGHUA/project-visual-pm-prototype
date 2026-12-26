@@ -1,0 +1,53 @@
+{
+  "interactions": {
+    "taskDrawer": {
+      "exists": true,
+      "width": 620,
+      "visible": true,
+      "title": "",
+      "shotBytes": 110654,
+      "closed": true
+    },
+    "approvalModal": {
+      "overlays": 1,
+      "visible": true,
+      "title": "审批详情",
+      "code": "APR-2026-027",
+      "shotBytes": 120277,
+      "closed": true
+    },
+    "editButton": true,
+    "editModal": {
+      "overlays": 1,
+      "visible": true,
+      "title": "编辑项目 · PRJ-01",
+      "shotBytes": 93922,
+      "closed": true
+    }
+  },
+  "permission": {
+    "hash": "#/project?project=PRJ-01&tab=overview",
+    "wrap": true,
+    "breadcrumb": "PRJ-01",
+    "title": "客户门户 2.0",
+    "emptyTitle": "",
+    "toast": "访问受限你无权访问项目 PRJ-03（仅项目组成员可见），已切换到 PRJ-01",
+    "navActive": true,
+    "switchOptions": [
+      "PRJ-01",
+      "PRJ-02",
+      "PRJ-09"
+    ],
+    "shotBytes": 188028
+  },
+  "pmRole": {
+    "edit": false,
+    "change": true,
+    "heroEdit": false,
+    "heroChange": true,
+    "roleTag": "",
+    "shotBytes": 196056
+  },
+  "consoleErrors": [],
+  "consoleErrorCount": 0
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>蓝图项目作战室 · 项目可视化管理平台</title>
+<meta name="description" content="面向项目集—项目—WBS—工时—审批—报表—飞书协同的高保真离线原型" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-route="dashboard">
+
+<!-- ============ 浅蓝可折叠侧边栏（唯一外壳） ============ -->
+<aside class="app-sidebar" id="app-sidebar" aria-label="主导航">
+  <div class="sidebar-brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l9-6 9 6v10"/><path d="M8 20v-6h8v6"/><path d="M3 20h18"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>蓝图项目作战室</strong>
+      <small>BLUEPRINT PM CONSOLE</small>
+    </span>
+    <button type="button" class="sidebar-collapse-btn" id="btn-sidebar-collapse" aria-label="收起侧边栏" aria-expanded="true" title="收起侧边栏">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="sidebar-workspace">
+    <span class="ws-dot"></span>
+    <span class="ws-name">启明数字科技 · 交付一部</span>
+    <svg class="ws-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <div class="nav-inner" id="nav-inner">
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+
+      <div class="nav-group open" data-group="overview">
+        <button type="button" class="nav-parent" data-group-toggle aria-expanded="true" aria-controls="nav-grp-overview">
+          <span class="nav-ico" data-icon="dashboard"></span>
+          <span class="nav-label">总览</span>
+          <svg class="nav-caret" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-children" id="nav-grp-overview">
+          <div class="nav-children-inner">
+            <a class="nav-item nav-child" data-nav="dashboard" href="#/dashboard">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">工作台</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-group open" data-group="delivery">
+        <button type="button" class="nav-parent" data-group-toggle aria-expanded="true" aria-controls="nav-grp-delivery">
+          <span class="nav-ico" data-icon="folders"></span>
+          <span class="nav-label">交付管理</span>
+          <svg class="nav-caret" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-children" id="nav-grp-delivery">
+          <div class="nav-children-inner">
+            <a class="nav-item nav-child" data-nav="programs" href="#/programs">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">项目集</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="projects" href="#/projects">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">项目</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="wbs" href="#/wbs">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">WBS 任务</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="calendar" href="#/calendar">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">日历</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="gantt" href="#/gantt">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">甘特图</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-group open" data-group="governance">
+        <button type="button" class="nav-parent" data-group-toggle aria-expanded="true" aria-controls="nav-grp-governance">
+          <span class="nav-ico" data-icon="layers"></span>
+          <span class="nav-label">资源与治理</span>
+          <svg class="nav-caret" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-children" id="nav-grp-governance">
+          <div class="nav-children-inner">
+            <a class="nav-item nav-child" data-nav="timesheet" href="#/timesheet">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">工时</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="approvals" href="#/approvals">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">审批中心</span>
+              <span class="nav-badge" id="nav-approval-badge" data-badge="approvals">6</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="cost" href="#/cost">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">成本预算</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="reports" href="#/reports">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">报表</span>
+            </a>
+            <a class="nav-item nav-child" data-nav="feishu" href="#/feishu">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">飞书集成</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-group open" data-group="system">
+        <button type="button" class="nav-parent" data-group-toggle aria-expanded="true" aria-controls="nav-grp-system">
+          <span class="nav-ico" data-icon="settings"></span>
+          <span class="nav-label">系统</span>
+          <svg class="nav-caret" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-children" id="nav-grp-system">
+          <div class="nav-children-inner">
+            <a class="nav-item nav-child" data-nav="settings" href="#/settings">
+              <span class="nav-dot" aria-hidden="true"></span><span class="nav-label">系统管理</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="feishu-mini" id="sidebar-feishu" role="button" tabindex="0" title="查看飞书集成状态">
+      <span class="fs-dot ok"></span>
+      <div class="fs-text"><strong>飞书适配层</strong><small>L2 单向同步 · 运行正常</small></div>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </div>
+    <div class="sidebar-user">
+      <span class="avatar avatar-36 av-u01" data-av="u01">严</span>
+      <div class="su-text"><strong>严知行</strong><small>项目管理部 · PM</small></div>
+      <span class="su-role">PM</span>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整侧边栏宽度" title="拖动调整宽度 · 双击恢复 264px"></div>
+<div class="nav-flyout" id="nav-flyout" role="menu" aria-label="二级导航" hidden></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<!-- ============ 主区域 ============ -->
+<div class="app-main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="btn-menu" aria-label="打开导航">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <button class="global-search" id="global-search" aria-label="全局搜索">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="gs-placeholder">搜索项目、任务、负责人或编号</span>
+      <kbd class="gs-kbd">Ctrl K</kbd>
+    </button>
+
+    <div class="topbar-actions">
+      <button class="btn btn-primary btn-new-task" id="btn-new-task">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>新建任务</span>
+      </button>
+
+      <div class="topbar-pop-wrap">
+        <button class="icon-btn has-dot" id="btn-notifications" aria-label="通知">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="red-dot" id="notif-red-dot"></span>
+        </button>
+        <div class="notif-panel" id="notif-panel" hidden></div>
+      </div>
+
+      <button class="icon-btn" id="btn-help" aria-label="帮助与快捷键">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><path d="M12 17h.01"/></svg>
+      </button>
+
+      <button class="topbar-user" id="topbar-user" title="严知行 · 当前用户">
+        <span class="avatar avatar-34 av-u01" data-av="u01">严</span>
+        <span class="tu-name">严知行</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="view-root" class="view-root" tabindex="-1"></main>
+
+  <footer class="app-footer">
+    <span>蓝图项目作战室 · 高保真离线原型 v0.9</span>
+    <span class="footer-sep">·</span>
+    <span>数据日期 2026-12-24</span>
+    <span class="footer-sep">·</span>
+    <span>所有数据均为本地 Mock，不连接真实服务</span>
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div id="drawer-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ============ 普通脚本（禁止 ES module），顺序敏感 ============ -->
+<script src="mock.js"></script>
+<script src="api.js"></script>
+<script src="components.js"></script>
+<script src="views-dashboard.js"></script>
+<script src="views-programs.js"></script>
+<script src="views-projects.js"></script>
+<script src="views-wbs.js"></script>
+<script src="views-calendar.js"></script>
+<script src="views-gantt.js"></script>
+<script src="views-timesheet.js"></script>
+<script src="views-approvals.js"></script>
+<script src="views-reports.js"></script>
+<script src="views-cost.js"></script>
+<script src="views-feishu.js"></script>
+<script src="views-settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

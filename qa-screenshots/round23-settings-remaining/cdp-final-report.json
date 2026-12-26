@@ -1,0 +1,219 @@
+{
+  "desktop": [
+    {
+      "tab": "users",
+      "win": 1920,
+      "docSW": 1920,
+      "bad": []
+    },
+    {
+      "tab": "org",
+      "win": 1920,
+      "docSW": 1910,
+      "bad": []
+    },
+    {
+      "tab": "security",
+      "win": 1920,
+      "docSW": 1910,
+      "bad": []
+    },
+    {
+      "tab": "rates",
+      "win": 1920,
+      "docSW": 1920,
+      "bad": []
+    },
+    {
+      "tab": "fields",
+      "win": 1920,
+      "docSW": 1920,
+      "bad": []
+    },
+    {
+      "tab": "templates",
+      "win": 1920,
+      "docSW": 1920,
+      "bad": []
+    },
+    {
+      "tab": "notify",
+      "win": 1920,
+      "docSW": 1910,
+      "bad": []
+    },
+    {
+      "tab": "audit",
+      "win": 1920,
+      "docSW": 1920,
+      "bad": []
+    },
+    {
+      "tab": "backup",
+      "win": 1920,
+      "docSW": 1910,
+      "bad": []
+    }
+  ],
+  "mobile": [
+    {
+      "tab": "users",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "org",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "security",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "rates",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "fields",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "templates",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "notify",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "audit",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    },
+    {
+      "tab": "backup",
+      "win": 598,
+      "docSW": 588,
+      "bad": []
+    }
+  ],
+  "auditDesktop": {
+    "win": 1920,
+    "docSW": 1920,
+    "drawer": {
+      "l": 1300,
+      "r": 1920,
+      "w": 620
+    },
+    "head": {
+      "l": 1300,
+      "r": 1920,
+      "w": 620
+    },
+    "body": {
+      "l": 1300,
+      "r": 1920,
+      "w": 620
+    },
+    "detail": {
+      "l": 1300,
+      "r": 1920,
+      "w": 620
+    },
+    "info": {
+      "l": 1300,
+      "r": 1920,
+      "w": 620
+    },
+    "diff": {
+      "l": 1322,
+      "r": 1898,
+      "w": 576
+    },
+    "before": {
+      "l": 1322,
+      "r": 1586,
+      "w": 264
+    },
+    "after": {
+      "l": 1634,
+      "r": 1898,
+      "w": 264
+    },
+    "bodySW": 620,
+    "bodyCW": 620
+  },
+  "auditMobile": {
+    "win": 598,
+    "docSW": 588,
+    "drawer": {
+      "l": 0,
+      "r": 588,
+      "w": 588
+    },
+    "head": {
+      "l": 0,
+      "r": 588,
+      "w": 588
+    },
+    "body": {
+      "l": 0,
+      "r": 588,
+      "w": 588
+    },
+    "detail": {
+      "l": 0,
+      "r": 578,
+      "w": 578
+    },
+    "info": {
+      "l": 0,
+      "r": 578,
+      "w": 578
+    },
+    "diff": {
+      "l": 14,
+      "r": 564,
+      "w": 550
+    },
+    "before": {
+      "l": 14,
+      "r": 564,
+      "w": 550
+    },
+    "after": {
+      "l": 14,
+      "r": 564,
+      "w": 550
+    },
+    "bodySW": 578,
+    "bodyCW": 578
+  },
+  "fieldsHeadMobile": {
+    "titleH": 0,
+    "titleW": 0,
+    "subW": 0,
+    "subTopDelta": 0,
+    "subLeftDelta": 0
+  },
+  "issues": [
+    {
+      "kind": "log.network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ]
+}
