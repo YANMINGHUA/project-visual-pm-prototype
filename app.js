@@ -285,7 +285,12 @@
         '<div class="login-cards">' + featured.map(card).join('') + '</div>' +
         '<div class="login-more"><span>其他项目组成员（只读/协作视角）</span><div class="login-user-grid">' + others + '</div></div>' +
         (mode === 'switch' ? '<button type="button" class="login-back" id="login-back">' + UI.icon('arrowLeft') + '返回当前账号</button>' : '') +
-        '<div class="login-foot">账号与密码摘要、成员关系均保存在本机浏览器 localStorage（' + Auth.ACCOUNTS_KEY + '），不跨设备同步；生产环境需接入服务端账号体系。</div>' +
+        '<div class="login-foot">' + (function () {
+          if (global.PM_SERVER && global.PM_SERVER.isServer()) {
+            return '当前为<b>服务端模式</b>：账号口令由服务端 SQLite 校验（scrypt 加盐摘要），项目 / 成员 / 任务 / 审批数据在服务端共享，换设备登录可见同一份数据。内置演示账号默认密码 <b>' + (Auth.demoPassword || 'demo1234') + '</b>。';
+          }
+          return '当前为<b>本地模式</b>（未连接服务端）：账号、成员关系与自建项目保存在本机浏览器 localStorage（' + Auth.ACCOUNTS_KEY + '），不跨设备同步；启动 server/server.js 后可自动切换为服务端模式。';
+        })() + '</div>' +
       '</div>';
     document.body.appendChild(wrap);
     document.body.classList.add('login-open');
@@ -326,8 +331,17 @@
       var btn = e.target.closest('[data-login-as]');
       if (btn) {
         var uid = btn.getAttribute('data-login-as');
-        Auth.login(uid);
-        global.location.reload();
+        var pane = wrap.querySelector('[data-auth-pane="login"]');
+        showErr(pane, '');
+        UI.withLoading(btn, function () {
+          return Promise.resolve(Auth.login(uid)).then(function (res) {
+            if (res && res.ok === false) {
+              showErr(pane, res.error || '登录失败，请重试');
+              return;
+            }
+            global.location.reload();
+          });
+        });
         return;
       }
       if (e.target.closest('#login-back')) {
@@ -920,15 +934,29 @@
   };
   global.PM_APP = App;
 
+  /* round30：页脚标注当前数据来源（服务端 SQLite / 本地 Mock） */
+  function syncFooterMode() {
+    var f = document.querySelector('.app-footer');
+    if (!f || !f.children || !f.children.length) { return; }
+    if (!(global.PM_SERVER && global.PM_SERVER.isServer && global.PM_SERVER.isServer())) { return; }
+    f.children[0].textContent = '蓝图项目作战室 · 服务端模式 v1.0';
+    f.children[f.children.length - 1].textContent = '账号与业务数据存储于服务端 SQLite，多账号登录共享同一份数据';
+  }
+
   function boot() {
     if (booted) { return; }
     booted = true;
-    bindShell();
-    route();
-    /* round15：未选择登录身份时先展示登录入口（底层已按默认视角渲染，登录屏完全覆盖） */
-    if (Auth && !Auth.isLoggedIn()) {
-      setTimeout(function () { showLogin('login'); }, 60);
-    }
+    /* round30：先与后端握手并拉取共享数据，再渲染，避免先闪本地种子数据 */
+    var ready = (global.PM_BOOT && global.PM_BOOT.init) ? global.PM_BOOT.init() : Promise.resolve();
+    Promise.resolve(ready).catch(function () {}).then(function () {
+      bindShell();
+      syncFooterMode();
+      route();
+      /* round15：未选择登录身份时先展示登录入口（底层已按默认视角渲染，登录屏完全覆盖） */
+      if (Auth && !Auth.isLoggedIn()) {
+        setTimeout(function () { showLogin('login'); }, 60);
+      }
+    });
   }
 
   /* app.js 位于 body 末尾，DOM 通常仍在解析；两种状态都安全 */

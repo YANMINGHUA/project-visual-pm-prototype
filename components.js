@@ -660,7 +660,11 @@
         [['Ctrl / ⌘ + K', '全局命令搜索'], ['G 然后 D', '前往工作台'], ['G 然后 P', '前往项目'], ['G 然后 W', '前往 WBS'], ['G 然后 C', '前往日历'], ['G 然后 G', '前往甘特图'], ['Esc', '关闭弹层 / 抽屉'], ['?', '打开本帮助']]
           .map(function (k) { return '<div class="spread" style="border:1px solid var(--line);border-radius:11px;padding:9px 12px"><span class="small">' + k[1] + '</span><kbd class="gs-kbd" style="position:static">' + k[0] + '</kbd></div>'; }).join('') +
         '</div>' +
-        '<div class="detail-desc">本原型为 <strong>纯离线静态高保真原型</strong>，所有项目、任务、审批、工时与飞书同步数据均来自浏览器内 <span class="mono">mock.js</span>，异步动作由 <span class="mono">api.js</span> 的延迟桩模拟，不连接任何真实后端或飞书服务。数据基准日为 2026-12-24。</div>',
+        '<div class="detail-desc">本原型为 <strong>高保真可交互原型</strong>。' +
+          (global.PM_SERVER && global.PM_SERVER.isServer()
+            ? '当前运行在<strong>服务端模式</strong>：账号、项目、成员、任务与审批数据存储在服务端 SQLite（<span class="mono">server/data/app.db</span>），多账号登录共享同一份数据；工时、成本、报表等只读分析仍由前端基于共享数据计算。'
+            : '当前运行在<strong>本地模式</strong>：所有项目、任务、审批、工时与飞书同步数据均来自浏览器内 <span class="mono">mock.js</span>，异步动作由 <span class="mono">api.js</span> 的延迟桩模拟，未连接后端。启动 <span class="mono">server/server.js</span> 后自动切换为服务端模式。') +
+          '数据基准日为 2026-12-24。</div>',
       footer: '<button class="btn btn-primary" data-close>我知道了</button>'
     });
   }
@@ -671,7 +675,9 @@
     var modal = openModal({
       title: '新建任务',
       icon: 'calendarPlus',
-      subtitle: '创建后写入本地 Mock，并同步刷新 WBS / 看板 / 日历',
+      subtitle: (global.PM_SERVER && global.PM_SERVER.isServer()
+        ? '提交后写入服务端数据库，其他成员刷新后可见'
+        : '创建后写入本地 Mock，并同步刷新 WBS / 看板 / 日历'),
       width: 'wide',
       body:
         '<form id="quick-task-form" novalidate>' +

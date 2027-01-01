@@ -1,0 +1,15 @@
+# 服务端运行数据（SQLite 库文件含账号口令摘要，禁止提交）
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# 依赖与本地缓存
+node_modules/
+npm-debug.log*
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
