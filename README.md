@@ -53,14 +53,19 @@ npm start       # 等价于 node server.js
 
 ### 3) 云托管
 
-服务端遵循「一个 Node 进程 + 监听 `PORT`」的通行约定，可直接部署到支持 Node 的托管环境。仓库自带两个部署脚本：
+服务端遵循「一个 Node 进程 + 监听 `PORT`」的通行约定，可直接部署到支持 Node 的托管环境。仓库自带构建与启动脚本，Linux（含容器）用 `.sh`，Windows 用 `.ps1`：
 
 ```bash
-sh build.sh                 # 安装 server 依赖并生成产物 dist/（前端 + server + node_modules）
+sh build.sh                 # Linux/macOS：安装 server 依赖并生成产物 dist/（前端 + server + node_modules）
 cd dist && sh run.sh        # 启动：node server/server.js，读 PORT（默认 8000）、HOST（默认 0.0.0.0）
 ```
 
-`build.sh` 用 `server/package-lock.json` 做 `npm ci`，因此构建可复现；`run.sh` 从当前目录解析 `server/` 与 `index.html`，所以在仓库根目录和 `dist/` 里都能直接执行。托管平台侧只需把它配置成「构建命令 `sh build.sh`、产物目录 `dist`、启动命令 `sh run.sh`」即可。
+```powershell
+pwsh -File .\build.ps1      # Windows：效果同上
+cd dist; .\run.ps1          # 启动
+```
+
+`build.sh` / `build.ps1` 均用 `server/package-lock.json` 做 `npm ci`，构建可复现；`run.sh` / `run.ps1` 从当前目录解析 `server/` 与 `index.html`，所以在仓库根目录和 `dist` 里都能直接执行。托管平台侧只需配置成「构建命令 `sh build.sh`、产物目录 `dist`、启动命令 `sh run.sh`」即可。
 
 ## 环境变量
 
@@ -105,8 +110,8 @@ cd dist && sh run.sh        # 启动：node server/server.js，读 PORT（默认
 │  ├─ db.js              SQLite 数据层（三级驱动回退 + 建表 + 种子导入）
 │  ├─ package.json       依赖与启动脚本
 │  └─ data/app.db        运行期数据库（已 gitignore，含口令摘要不入库）
-├─ build.sh              云托管构建脚本：装依赖并生成 dist/
-├─ run.sh                启动脚本：node server/server.js（读 PORT/HOST）
+├─ build.sh / build.ps1  云托管构建脚本：装依赖并生成 dist/（Linux / Windows）
+├─ run.sh / run.ps1      启动脚本：node server/server.js（读 PORT/HOST）
 └─ qa-screenshots/       各轮验收截图归档
 ```
 
