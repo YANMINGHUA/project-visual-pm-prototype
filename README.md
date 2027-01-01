@@ -31,6 +31,11 @@
 | --- | --- |
 | ![成员](qa-screenshots/round28-auth-rbac/03-after-member-manage.jpg) | ![WBS](qa-screenshots/round29-backend/09-member-wbs.png) |
 
+## 文档与文章
+
+- [零构建单页应用如何平滑长出真后端](docs/zero-build-spa-to-real-backend.md)：这次改造的完整决策记录——数据通道分层、bootstrap 原地覆盖、模式探测、写操作装饰器、前后端同构权限，以及部署环境里的三级驱动回退与静默失败坑
+- [产品需求文档 v0.9](docs/project-management-platform-prd-v0.9.md)：13 个模块的需求口径、角色矩阵与字段级权限定义
+
 ## 在线地址
 
 | 版本 | 地址 | 数据存储 |

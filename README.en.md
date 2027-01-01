@@ -31,6 +31,11 @@ A visual management platform for the full lifecycle of programs and projects. Th
 | --- | --- |
 | ![members](qa-screenshots/round28-auth-rbac/03-after-member-manage.jpg) | ![wbs](qa-screenshots/round29-backend/09-member-wbs.png) |
 
+## Documents
+
+- [How a zero-build SPA grew a real backend](docs/zero-build-spa-to-real-backend.md) — the full decision log of this migration: data-channel layering, in-place bootstrap overwrite, mode probing, write-path decorators, mirrored authorization, and the deployment traps (three-tier driver fallback, silent binding failures)
+- [Product requirements v0.9 (Chinese)](docs/project-management-platform-prd-v0.9.md) — requirements, role matrix and field-level permissions for all 13 modules
+
 ## Live demos
 
 | Build | URL | Data |
