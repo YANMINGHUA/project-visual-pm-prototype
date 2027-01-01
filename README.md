@@ -6,6 +6,29 @@
 - 后端：Node（`node:http`）+ SQLite，无 Web 框架
 - 数据模式：**服务端模式**（真实接口 + 数据库）与**本地模式**（浏览器 localStorage）自动切换
 
+![frontend](https://img.shields.io/badge/frontend-vanilla%20JS-0f766e)
+![backend](https://img.shields.io/badge/backend-Node%20%2B%20SQLite-2563eb)
+![build](https://img.shields.io/badge/build-none-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
+## 为什么值得一看
+
+- **零构建、零依赖**：克隆后双击 `index.html` 就能跑完整业务，改一行样式立刻看到效果，适合做原型演示与教学参考。
+- **原型可直接长成系统**：前端预留 `PM_API` 抽象层，接入后端后只替换数据通道，13 个业务视图一行未改。
+- **同一份代码两种运行态**：有后端即多人共享数据，没后端自动降级为本地模式，静态托管与 Node 托管不必维护两套前端。
+- **完整权限模型**：项目集经理 / 项目经理 / 成员 / 观察者四级可见性，前端守卫 + 服务端二次校验，越权写操作返回 `403`。
+- **覆盖项目管理主干**：项目集、WBS、甘特、日历、工时、审批、成本、报表、审计日志串成一条闭环。
+
+## 界面预览
+
+| 工作台（PMO 视角） | 登录与注册 |
+| --- | --- |
+| ![工作台](qa-screenshots/round27-dash-feishu-light/r27-after-dashboard-1920.jpg) | ![登录](qa-screenshots/round28-auth-rbac/01-after-login-pane.jpg) |
+
+| 项目成员管理 | WBS 任务分解 |
+| --- | --- |
+| ![成员](qa-screenshots/round28-auth-rbac/03-after-member-manage.jpg) | ![WBS](qa-screenshots/round29-backend/09-member-wbs.png) |
+
 ## 在线地址
 
 | 版本 | 地址 | 数据存储 |
@@ -151,3 +174,12 @@ cd dist; .\run.ps1          # 启动
 ## 数据基准日
 
 演示数据以 **2026-12-24** 为「今天」，用于对齐里程碑、逾期与 SLA 口径。
+
+## 参与与反馈
+
+- 直接双击 `index.html` 或 `cd server && npm start` 即可复现，改动无需构建
+- 欢迎提 Issue 描述使用场景或界面问题；提 PR 请保持「无框架、无构建、无 CDN」的约束
+
+## 许可
+
+本项目基于 [MIT License](LICENSE) 开源，可自由用于学习、二次开发与商业项目。
