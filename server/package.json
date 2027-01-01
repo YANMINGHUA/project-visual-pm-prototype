@@ -2,13 +2,16 @@
   "name": "blueprint-pm-server",
   "version": "1.0.0",
   "private": true,
-  "description": "蓝图项目作战室 · 服务端（账号 / 项目 / 成员 / 任务 / 审批，SQLite 持久化，零第三方依赖）",
+  "description": "蓝图项目作战室 · 服务端（账号 / 项目 / 成员 / 任务 / 审批，SQLite 持久化）",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
+  "dependencies": {
+    "node-sqlite3-wasm": "^0.9.0"
+  },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=20"
   }
 }

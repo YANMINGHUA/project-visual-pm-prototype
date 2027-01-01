@@ -1,8 +1,8 @@
 /* =====================================================================
  * server/db.js — SQLite 数据访问层
  * 设计要点：
- *   1) 零第三方依赖：优先用 Node 22.5+ 内置 node:sqlite；若宿主是旧版本
- *      且已安装 better-sqlite3，则自动回退（两者 API 基本一致，仅用 ? 占位符）。
+ *   1) 三级 SQLite 驱动：Node 22.5+ 内置 node:sqlite → better-sqlite3 →
+ *      node-sqlite3-wasm（纯 WASM，Node 20 云托管环境无需编译原生模块）。
  *   2) 账号表存 scrypt 加盐摘要；会话表存 Bearer token。
  *   3) 业务实体（项目/任务/审批）同时落「索引列 + data JSON」：
  *      索引列用于服务端鉴权与筛选，data 保留原型完整字段，前端零改造消费。
@@ -12,11 +12,12 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
-const DATA_DIR = process.env.PM_DATA_DIR ? path.resolve(process.env.PM_DATA_DIR) : path.join(__dirname, 'data');
-const DB_FILE = process.env.PM_DB_FILE ? path.resolve(process.env.PM_DB_FILE) : path.join(DATA_DIR, 'app.db');
+let DATA_DIR = process.env.PM_DATA_DIR ? path.resolve(process.env.PM_DATA_DIR) : path.join(__dirname, 'data');
+let DB_FILE = process.env.PM_DB_FILE ? path.resolve(process.env.PM_DB_FILE) : path.join(DATA_DIR, 'app.db');
 const SEED_PASSWORD = process.env.PM_SEED_PASSWORD || 'demo1234';
 const SESSION_TTL_MS = 7 * 24 * 3600 * 1000;
 
@@ -120,14 +121,41 @@ CREATE INDEX IF NOT EXISTS idx_approvals_status ON approvals(status);
 let db = null;
 
 /* ---------------- 基础工具 ---------------- */
+/* 三级 SQLite 驱动：Node 内置 → better-sqlite3 → 纯 WASM。
+ * 托管环境的运行时可能是 Node 20（无 node:sqlite，且不宜编译原生模块），
+ * 因此用 node-sqlite3-wasm 兜底，保证同一份代码在自托管与云托管都能跑。 */
+function wrapWasm(raw) {
+  return {
+    exec: function (sql) { return raw.exec(sql); },
+    close: function () { return raw.close(); },
+    prepare: function (sql) {
+      const st = raw.prepare(sql);
+      const args = function (a) { return Array.prototype.slice.call(a); };
+      return {
+        run: function () { return st.run(args(arguments)); },
+        get: function () { return st.get(args(arguments)); },
+        all: function () { return st.all(args(arguments)); }
+      };
+    }
+  };
+}
+
 function openDatabase(file) {
-  try {
-    const { DatabaseSync } = require('node:sqlite');
-    return new DatabaseSync(file);
-  } catch (err) {
-    const Better = require('better-sqlite3');
-    return new Better(file);
+  const force = process.env.PM_SQLITE_DRIVER || '';
+  if (force !== 'wasm' && force !== 'better-sqlite3') {
+    try {
+      const { DatabaseSync } = require('node:sqlite');
+      return new DatabaseSync(file);
+    } catch (err) { /* Node < 22.5：继续向下回退 */ }
   }
+  if (force !== 'wasm') {
+    try {
+      const Better = require('better-sqlite3');
+      return new Better(file);
+    } catch (err) { /* 未安装原生驱动：继续向下回退 */ }
+  }
+  const { Database } = require('node-sqlite3-wasm');
+  return wrapWasm(new Database(file));
 }
 
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -274,11 +302,26 @@ function seedAll() {
   }
 }
 
+function ensureDir(dir) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+    return true;
+  } catch (err) { return false; }
+}
+
 function init() {
   if (db) { return db; }
-  fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
+  /* 托管环境的构建产物目录可能只读：自动回退到临时目录，保证服务仍能启动 */
+  if (!ensureDir(path.dirname(DB_FILE))) {
+    DATA_DIR = path.join(os.tmpdir(), 'blueprint-pm-data');
+    DB_FILE = path.join(DATA_DIR, 'app.db');
+    ensureDir(DATA_DIR);
+  }
   db = openDatabase(DB_FILE);
-  db.exec('PRAGMA journal_mode = WAL');
+  try {
+    db.exec('PRAGMA journal_mode = WAL');
+  } catch (err) { /* WASM 驱动使用自有日志模式 */ }
   db.exec(SCHEMA_SQL);
   const row = db.prepare('SELECT COUNT(*) AS n FROM users').get();
   if (!row || !Number(row.n)) { seedAll(); }
@@ -507,8 +550,8 @@ function getMeta() {
 
 module.exports = {
   init: init,
-  DB_FILE: DB_FILE,
-  DATA_DIR: DATA_DIR,
+  get DB_FILE() { return DB_FILE; },
+  get DATA_DIR() { return DATA_DIR; },
   SEED_PASSWORD: SEED_PASSWORD,
   nowText: nowText,
   hashPassword: hashPassword,

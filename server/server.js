@@ -1,7 +1,7 @@
 /* =====================================================================
- * server/server.js — 启动入口（零第三方依赖）
- *   node server/server.js            # 默认 http://127.0.0.1:3000
- *   PORT=8080 node server/server.js  # 自定义端口
+ * server/server.js — 启动入口
+ *   node server/server.js            # 默认 http://0.0.0.0:8000（读 PORT 环境变量）
+ *   PORT=3000 node server/server.js  # 自定义端口
  * 同时提供：
  *   1) /api/*  真实后端接口（账号 / 项目 / 成员 / 任务 / 审批，落 SQLite）
  *   2) 静态资源  原型页面本身，因此同一个地址即可打开「服务端模式」前端
@@ -16,8 +16,8 @@ const db = require('./db');
 const api = require('./api');
 
 const ROOT = path.resolve(__dirname, '..');
-const PORT = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || '127.0.0.1';
+const PORT = Number(process.env.PORT || 8000);
+const HOST = process.env.HOST || '0.0.0.0';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
