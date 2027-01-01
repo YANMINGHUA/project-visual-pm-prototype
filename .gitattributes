@@ -1,0 +1,2 @@
+# Shell 脚本在仓库内与检出后都使用 LF，避免在 Linux / 容器中执行失败
+*.sh text eol=lf
