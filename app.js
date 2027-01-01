@@ -221,7 +221,7 @@
     }
   }
 
-  /* 登录 / 切换身份屏（离线原型：选择演示账号即写入 localStorage） */
+  /* 登录 / 注册屏（round28：本地账号注册登录 + 内置演示账号一键体验） */
   function showLogin(mode) {
     var existed = document.getElementById('login-screen');
     if (existed) { existed.remove(); }
@@ -240,7 +240,8 @@
         '<span class="login-card-go">' + UI.icon('arrowRight') + '</span>' +
       '</button>';
     }
-    var others = DB.users.filter(function (u) { return featured.indexOf(u.id) < 0; }).map(function (u) {
+    /* 一键体验仅限内置演示账号；注册账号必须邮箱 + 密码登录 */
+    var others = DB.users.filter(function (u) { return Auth.isSeedUser(u.id) && featured.indexOf(u.id) < 0; }).map(function (u) {
       return '<button type="button" class="login-user-chip" data-login-as="' + u.id + '" title="' + UI.esc(u.roleLabel || '') + '">' +
         '<span class="avatar avatar-28 av-' + u.id + '">' + UI.esc(u.name.slice(0, 1)) + '</span>' +
         '<span>' + UI.esc(u.name) + '</span><em>' + UI.esc(roleBadgeText(u)) + '</em></button>';
@@ -252,16 +253,76 @@
     wrap.innerHTML =
       '<div class="login-panel">' +
         '<div class="login-brand"><span class="logo-mark">' + UI.icon('layers') + '</span>' +
-          '<div><strong>蓝图项目作战室</strong><small>BLUEPRINT PM SUITE · 高保真离线原型</small></div></div>' +
+          '<div><strong>蓝图项目作战室</strong><small>BLUEPRINT PM SUITE · WEB</small></div></div>' +
         '<h1>' + (mode === 'switch' ? '切换登录身份' : '登录项目作战室') + '</h1>' +
-        '<p class="login-sub">演示环境已内置 3 类角色账号与项目组成员账号；选择身份后，系统将按「项目集 PMO / 子项目 PM / 项目组成员」过滤项目、审批与日历。</p>' +
+        '<p class="login-sub">使用邮箱注册或登录，登录后即可自建项目并邀请项目组成员；也可以直接用内置演示账号一键体验。</p>' +
+        '<div class="auth-tabs" role="tablist">' +
+          '<button type="button" class="auth-tab active" data-auth-tab="login" role="tab">账号登录</button>' +
+          '<button type="button" class="auth-tab" data-auth-tab="register" role="tab">注册新账号</button>' +
+        '</div>' +
+        '<div class="auth-pane active" data-auth-pane="login">' +
+          '<form class="auth-form" id="auth-login-form" novalidate>' +
+            '<label class="auth-field"><span>邮箱</span><input class="input" type="email" name="email" placeholder="you@company.com" autocomplete="username" /></label>' +
+            '<label class="auth-field"><span>密码</span><input class="input" type="password" name="password" placeholder="注册时设置的密码" autocomplete="current-password" /></label>' +
+            '<div class="auth-err" data-auth-err></div>' +
+            '<button class="btn btn-primary auth-submit" type="submit">' + UI.icon('login') + '登录</button>' +
+          '</form>' +
+          '<div class="auth-tip">还没有账号？<button type="button" class="auth-link" data-auth-goto="register">立即注册</button></div>' +
+        '</div>' +
+        '<div class="auth-pane" data-auth-pane="register">' +
+          '<form class="auth-form" id="auth-register-form" novalidate>' +
+            '<label class="auth-field"><span>姓名</span><input class="input" name="name" maxlength="12" placeholder="用于任务负责人、评论署名" autocomplete="name" /></label>' +
+            '<label class="auth-field"><span>邮箱</span><input class="input" type="email" name="email" placeholder="登录账号" autocomplete="username" /></label>' +
+            '<label class="auth-field"><span>部门 / 团队（选填）</span><input class="input" name="department" maxlength="16" placeholder="例如：交付二部" /></label>' +
+            '<label class="auth-field"><span>密码</span><input class="input" type="password" name="password" placeholder="至少 6 位" autocomplete="new-password" /></label>' +
+            '<label class="auth-field"><span>确认密码</span><input class="input" type="password" name="password2" placeholder="再次输入密码" autocomplete="new-password" /></label>' +
+            '<div class="auth-err" data-auth-err></div>' +
+            '<button class="btn btn-primary auth-submit" type="submit">' + UI.icon('userPlus') + '注册并登录</button>' +
+          '</form>' +
+          '<div class="auth-tip">已有账号？<button type="button" class="auth-link" data-auth-goto="login">返回登录</button></div>' +
+        '</div>' +
+        '<div class="auth-divider"><span>或使用内置演示账号一键体验</span></div>' +
         '<div class="login-cards">' + featured.map(card).join('') + '</div>' +
         '<div class="login-more"><span>其他项目组成员（只读/协作视角）</span><div class="login-user-grid">' + others + '</div></div>' +
-        (mode === 'switch' ? '<button type="button" class="login-back" id="login-back">' + UI.icon('arrowLeft') + '返回当前账号</button>' : '<div class="login-foot">离线演示 · 登录态仅保存在本机浏览器 localStorage（' + Auth.KEY + '），不会连接真实服务</div>') +
+        (mode === 'switch' ? '<button type="button" class="login-back" id="login-back">' + UI.icon('arrowLeft') + '返回当前账号</button>' : '') +
+        '<div class="login-foot">账号与密码摘要、成员关系均保存在本机浏览器 localStorage（' + Auth.ACCOUNTS_KEY + '），不跨设备同步；生产环境需接入服务端账号体系。</div>' +
       '</div>';
     document.body.appendChild(wrap);
     document.body.classList.add('login-open');
+
+    function setTab(tab) {
+      wrap.querySelectorAll('[data-auth-tab]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-auth-tab') === tab);
+      });
+      wrap.querySelectorAll('[data-auth-pane]').forEach(function (p) {
+        p.classList.toggle('active', p.getAttribute('data-auth-pane') === tab);
+      });
+      var first = wrap.querySelector('[data-auth-pane="' + tab + '"] input');
+      if (first) { setTimeout(function () { first.focus(); }, 40); }
+    }
+    function showErr(pane, msg) {
+      var box = pane.querySelector('[data-auth-err]');
+      if (!box) { return; }
+      box.textContent = msg || '';
+      box.style.display = msg ? 'block' : 'none';
+    }
+    function submitAsync(form, pane, btn, fn) {
+      UI.withLoading(btn, async function () {
+        var res = await fn();
+        if (!res || !res.ok) {
+          showErr(pane, (res && res.error) || '操作失败，请重试');
+          return;
+        }
+        UI.toast('登录成功，正在进入工作台…', 'success', '欢迎 ' + res.user.name);
+        setTimeout(function () { global.location.reload(); }, 260);
+      });
+    }
+
     wrap.addEventListener('click', function (e) {
+      var tabBtn = e.target.closest('[data-auth-tab]');
+      if (tabBtn) { setTab(tabBtn.getAttribute('data-auth-tab')); return; }
+      var goto = e.target.closest('[data-auth-goto]');
+      if (goto) { setTab(goto.getAttribute('data-auth-goto')); return; }
       var btn = e.target.closest('[data-login-as]');
       if (btn) {
         var uid = btn.getAttribute('data-login-as');
@@ -274,6 +335,40 @@
         document.body.classList.remove('login-open');
       }
     });
+
+    var loginForm = wrap.querySelector('#auth-login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pane = wrap.querySelector('[data-auth-pane="login"]');
+        var email = loginForm.elements.email.value.trim();
+        var pwd = loginForm.elements.password.value;
+        if (!email || !pwd) { showErr(pane, '请输入邮箱与密码'); return; }
+        showErr(pane, '');
+        submitAsync(loginForm, pane, loginForm.querySelector('.auth-submit'), function () {
+          return Promise.resolve(Auth.loginWithPassword(email, pwd));
+        });
+      });
+    }
+
+    var regForm = wrap.querySelector('#auth-register-form');
+    if (regForm) {
+      regForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pane = wrap.querySelector('[data-auth-pane="register"]');
+        var pwd = regForm.elements.password.value;
+        if (pwd !== regForm.elements.password2.value) { showErr(pane, '两次输入的密码不一致'); return; }
+        showErr(pane, '');
+        submitAsync(regForm, pane, regForm.querySelector('.auth-submit'), function () {
+          return Promise.resolve(Auth.register({
+            name: regForm.elements.name.value,
+            email: regForm.elements.email.value,
+            department: regForm.elements.department.value,
+            password: pwd
+          }));
+        });
+      });
+    }
   }
 
   function openProfile() {

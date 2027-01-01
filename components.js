@@ -711,6 +711,11 @@
             due: [{ required: true, msg: '请选择截止日期' }]
           });
           if (!data) { toast('请修正表单中标红的字段', 'error', '校验未通过'); return; }
+          /* round28：观察者对项目只读，禁止新建任务 */
+          if (global.PM_AUTH && PM_AUTH.projectRole(data.projectId) === 'viewer') {
+            toast('你是该项目观察者，仅可查看，无法新建任务', 'error', '权限不足');
+            return;
+          }
           var submitBtn = el.querySelector('#qf-submit');
           withLoading(submitBtn, async function () {
             data.tags = data.tags ? data.tags.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean) : ['新建'];
@@ -822,6 +827,23 @@
       body: body,
       footer: footer,
       onMount: function (drawer, api) {
+        /* round28：观察者（viewer）只读——冻结编辑类控件并给出明确提示 */
+        if (global.PM_AUTH && PM_AUTH.projectRole(t.projectId) === 'viewer') {
+          ['#td-status', '#td-owner', '#td-priority', '#td-start', '#td-due', '#td-progress',
+            '#td-new-check', '#td-add-check', '#td-comment-text', '#td-send-comment'].forEach(function (sel) {
+            var el = drawer.querySelector(sel);
+            if (el) { el.disabled = true; }
+          });
+          drawer.querySelectorAll('.check-box').forEach(function (b) { b.disabled = true; });
+          var roSave = drawer.querySelector('#td-save');
+          if (roSave) {
+            roSave.disabled = true;
+            roSave.className = 'btn';
+            roSave.innerHTML = icon('eye') + '观察者只读';
+          }
+          var roRow = drawer.querySelector('.td-status-row');
+          if (roRow) { roRow.insertAdjacentHTML('beforeend', '<span class="tag tag-amber">' + icon('eye') + '观察者 · 只读</span>'); }
+        }
         // 抽屉 tabs
         var dTabs = drawer.querySelectorAll('[data-dtab]');
         var dPanes = drawer.querySelectorAll('[data-dpanel]');

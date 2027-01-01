@@ -400,6 +400,11 @@
             estimateHours: [{ test: function (v) { return v === '' || Number(v) >= 0; }, msg: '工时不能为负' }]
           });
           if (!data) { UI.toast('请修正表单中标红的字段', 'error', '校验未通过'); return; }
+          /* round28：观察者对项目只读，禁止新建任务 */
+          if (global.PM_AUTH && PM_AUTH.projectRole(data.projectId) === 'viewer') {
+            UI.toast('你是该项目观察者，仅可查看，无法新建任务', 'error', '权限不足');
+            return;
+          }
           UI.withLoading(btn, async function () {
             var t = await API.createTask(data);
             UI.toast('任务 ' + t.wbs + ' 已创建：' + t.title);

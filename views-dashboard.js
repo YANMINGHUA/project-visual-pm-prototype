@@ -40,7 +40,7 @@
           '</div>' +
         '</div><div class="dash-right">' +
           '<div class="card" id="dash-schedule"><div class="sk-line w50"></div><div class="sk-line w90"></div><div class="sk-line w80"></div></div>' +
-          '<div class="card feishu-hero" id="dash-feishu"></div>' +
+          '<div class="card" id="dash-feishu"></div>' +
           '<div class="card" id="dash-activity"><div class="sk-line w50"></div>' + UI.tableSkeleton(4, 2) + '</div>' +
         '</div></div>';
       UI.fillIcons(root);

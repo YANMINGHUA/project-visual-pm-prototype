@@ -81,7 +81,10 @@
           return '<option value="' + pg.id + '">' + UI.esc(pg.code) + ' · ' + UI.esc(pg.name) + '</option>';
         }).join('') + '</select>', { required: true }) +
         UI.field('项目编号（留空自动生成）', '<input class="input mono" name="code" maxlength="10" placeholder="PRJ-11" />', { hint: '如填写需匹配 PRJ-数字 格式' }) +
-        UI.field('项目经理 PM', '<select class="select" name="ownerId">' + UI.userOptions('u01') + '</select>', { required: true }) +
+        (Auth.isPMO()
+          ? UI.field('项目经理 PM', '<select class="select" name="ownerId">' + UI.userOptions('u01') + '</select>', { required: true })
+          : UI.field('项目经理 PM', '<div class="di-value">' + UI.esc((Auth.user() || {}).name || '我') + '（本人）</div>' +
+              '<input type="hidden" name="ownerId" value="' + Auth.uid() + '" />', { hint: '自建项目默认由你担任项目经理，创建后可在「设置」Tab 邀请成员' })) +
         UI.field('项目状态', '<select class="select" name="status"><option value="in_progress">进行中</option><option value="not_started">未启动</option></select>') +
         UI.field('开始日期', '<input class="input" type="date" name="start" value="2027-01-04" />', { required: true }) +
         UI.field('计划完成', '<input class="input" type="date" name="end" value="2027-03-31" />', { required: true }) +
@@ -690,12 +693,25 @@
   }
 
   /* ---------------- Tab 10：设置（项目级信息/成员/操作） ---------------- */
+  /* round28：项目成员自助管理 —— 角色选项与角色文案 */
+  function memberRoleOptions(cur) {
+    var opts = [['member', '成员'], ['viewer', '观察者'], ['pm', '项目经理']];
+    return opts.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('');
+  }
+  function cloneRoles(src) {
+    try { return JSON.parse(JSON.stringify(src || {})); } catch (e) { return {}; }
+  }
+
   function renderSettings(pane, pid) {
     var p = DB.project(pid);
     var pg = DB.program(p.programId);
     var role = Auth.projectRole(pid);
     var pmId = p.pmId || p.ownerId;
     var members = DB.projectMemberIds(pid);
+    var canManage = Auth.canManageMembers(pid);
+    var roles = p.memberRoles || {};
     var hm = PJ_HEALTH_META[p.health] || PJ_HEALTH_META.green;
     var sm = PJ_STATUS_META[p.status] || PJ_STATUS_META.in_progress;
 
@@ -718,13 +734,31 @@
     '</dl>';
 
     var memberHtml = '<div class="ps-member-grid">' + members.map(function (uid) {
-      var u = DB.user(uid);
-      return '<div class="ps-member">' + UI.avatar(uid, 34) +
+      var u = DB.user(uid) || { name: uid, department: '' };
+      var isPm = uid === pmId;
+      var roleKey = isPm ? 'pm' : (roles[uid] || 'member');
+      var roleTag = isPm || roleKey === 'pm'
+        ? '<span class="tag tag-blue">' + (isPm ? '子项目经理' : '项目经理') + '</span>'
+        : (roleKey === 'viewer' ? '<span class="tag tag-amber">观察者 · 只读</span>' : '<span class="tag tag-outline">成员</span>');
+      var ops = '';
+      if (canManage && !isPm) {
+        ops = '<span class="ps-member-ops">' +
+          '<select class="select ps-m-role" data-mrole="' + uid + '" title="设置项目角色">' + memberRoleOptions(roleKey) + '</select>' +
+          '<button class="btn btn-xs btn-subtle" data-mdel="' + uid + '" title="移出项目成员">' + UI.icon('trash') + '</button>' +
+        '</span>';
+      }
+      return '<div class="ps-member' + (isPm ? ' is-pm' : '') + '">' + UI.avatar(uid, 34) +
         '<div class="ps-m-info"><div class="ps-m-name">' + UI.esc(u.name) + '</div>' +
         '<div class="ps-m-dept">' + UI.esc(u.department || '') + (u.title ? ' · ' + UI.esc(u.title) : '') + '</div></div>' +
-        (uid === pmId ? '<span class="tag tag-blue">子项目经理</span>' : '<span class="tag tag-outline">成员</span>') +
+        roleTag + ops +
       '</div>';
     }).join('') + '</div>';
+
+    var memberHint = canManage
+      ? '<div class="ps-member-hint">' + UI.icon('shield') +
+          '<span>你是本项目的管理员：可添加 / 移出成员并设置角色。<b>项目经理</b>可维护成员与任务，<b>成员</b>可协作，<b>观察者</b>仅只读（隐藏编辑类操作）。</span></div>'
+      : '<div class="ps-member-hint">' + UI.icon('eye') +
+          '<span>当前身份为' + (role === 'viewer' ? '观察者（只读）' : '项目成员') + '，成员名单由项目经理 / PMO 维护。</span></div>';
 
     var actionBtn = role === 'pmo'
       ? '<button class="btn btn-primary" id="ps-set-edit">' + UI.icon('edit') + '编辑项目关键信息</button>'
@@ -737,7 +771,10 @@
         '<div class="ps-set-main">' +
           '<div class="card ps-block"><div class="card-head"><div class="card-title">' + UI.icon('briefcase') + '项目信息</div></div>' + infoHtml + '</div>' +
           '<div class="card ps-block"><div class="card-head"><div class="card-title">' + UI.icon('users') + '成员与角色</div>' +
-            '<span class="card-sub tiny muted">' + members.length + ' 人（含任务负责人/参与人）</span></div>' + memberHtml + '</div>' +
+            '<span class="row-flex" style="gap:10px">' +
+              '<span class="card-sub tiny muted">' + members.length + ' 人（含任务负责人/参与人）</span>' +
+              (canManage ? '<button class="btn btn-sm btn-primary" id="ps-add-member">' + UI.icon('userPlus') + '添加成员</button>' : '') +
+            '</span></div>' + memberHint + memberHtml + '</div>' +
         '</div>' +
         '<div class="ps-set-side">' +
           '<div class="card ps-block"><div class="card-head"><div class="card-title">' + UI.icon('shield') + '项目管理操作</div></div>' +
@@ -764,6 +801,83 @@
         openChangeModal(p, function () { UI.toast('变更申请已提交，可在「审批」Tab 跟踪', 'success', '已提交'); });
       });
     }
+
+    /* round28：成员自助维护（添加 / 改角色 / 移出），全部落 localStorage */
+    function saveMembers(payload, okMsg) {
+      return API.saveProjectMembers(pid, payload).then(function () {
+        UI.toast(okMsg, 'success', '成员已更新');
+        if (global.PM_APP && PM_APP.onDataChanged) { PM_APP.onDataChanged('project:members', pid); }
+        renderSettings(pane, pid);
+      }).catch(function (err) {
+        UI.toast((err && err.message) || '保存失败', 'error', '操作被拒绝');
+      });
+    }
+
+    var addBtn = pane.querySelector('#ps-add-member');
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        var pool = DB.users.filter(function (u) { return members.indexOf(u.id) < 0; });
+        if (!pool.length) { UI.toast('所有账号都已是本项目成员', 'info', '无可添加'); return; }
+        UI.openModal({
+          title: '添加项目成员',
+          icon: 'userPlus',
+          subtitle: '成员可查看并协作本项目；观察者仅只读，看不到任何编辑入口',
+          body: '<form id="ps-arm-form" novalidate><div class="form-grid">' +
+            UI.field('选择账号', '<select class="select" name="uid">' + pool.map(function (u) {
+              return '<option value="' + u.id + '">' + UI.esc(u.name) + ' · ' + UI.esc(u.department || '') + '</option>';
+            }).join('') + '</select>', { required: true }) +
+            UI.field('项目角色', '<select class="select" name="role">' + memberRoleOptions('member') + '</select>', { required: true }) +
+          '</div></form>',
+          footer: '<button class="btn" data-close>取消</button><button class="btn btn-primary" id="ps-arm-submit">' + UI.icon('check') + '添加成员</button>',
+          onMount: function (el, api) {
+            el.querySelector('#ps-arm-submit').addEventListener('click', function (ev) {
+              var form = el.querySelector('#ps-arm-form');
+              var uid = form.elements.uid.value;
+              var nextRole = form.elements.role.value;
+              var nextRoles = cloneRoles(roles);
+              nextRoles[uid] = nextRole;
+              var nextIds = (p.memberIds || []).slice();
+              if (nextIds.indexOf(uid) < 0) { nextIds.push(uid); }
+              UI.withLoading(ev.currentTarget, function () {
+                return saveMembers({ memberIds: nextIds, memberRoles: nextRoles },
+                  '已添加 ' + ((DB.user(uid) || {}).name || uid) + '（' + (Auth.ROLE_LABEL[nextRole] || nextRole) + '）').then(function () { api.close(); });
+              });
+            });
+          }
+        });
+      });
+    }
+
+    pane.querySelectorAll('[data-mrole]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var uid = sel.getAttribute('data-mrole');
+        var nextRoles = cloneRoles(roles);
+        nextRoles[uid] = sel.value;
+        saveMembers({ memberIds: (p.memberIds || []).slice(), memberRoles: nextRoles },
+          ((DB.user(uid) || {}).name || uid) + ' 的角色已设为「' + (Auth.ROLE_LABEL[sel.value] || sel.value) + '」');
+      });
+    });
+
+    pane.querySelectorAll('[data-mdel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var uid = btn.getAttribute('data-mdel');
+        var u = DB.user(uid) || {};
+        UI.confirm({
+          title: '移出项目成员',
+          danger: true,
+          message: '确认将 <b>' + UI.esc(u.name || uid) + '</b> 移出项目「' + UI.esc(p.name) + '」？移出后该账号将不再看到本项目数据。',
+          confirmText: '移出成员'
+        }).then(function (ok) {
+          if (!ok) { return; }
+          var nextRoles = cloneRoles(roles);
+          nextRoles[uid] = 'none';
+          saveMembers({
+            memberIds: (p.memberIds || []).filter(function (x) { return x !== uid; }),
+            memberRoles: nextRoles
+          }, '已移出成员 ' + (u.name || uid));
+        });
+      });
+    });
   }
 
   /* ---------------- Tab 懒挂载 / 切换 ---------------- */
