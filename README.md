@@ -1,5 +1,7 @@
 # 蓝图项目作战室 · Blueprint PM Cockpit
 
+简体中文 | [English](README.en.md)
+
 一套面向项目集 / 项目全生命周期的**可视化管理平台**：前端是零构建的 HTML/CSS/JavaScript 单页应用，后端是一个同样零框架的 Node 服务（HTTP + SQLite）。既可以直接双击 `index.html` 当离线高保真原型演示，也可以启动后端变成**多账号共享同一份数据**的真实系统。
 
 - 前端：原生 HTML + CSS + ES5 风格 JS，无打包、无框架、无 CDN 依赖
